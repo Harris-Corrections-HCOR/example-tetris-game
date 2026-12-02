@@ -44,7 +44,7 @@ class Game:
 
     @property
     def fall_interval(self):
-        return max(50, int(FALL_INTERVAL * 0.8 ** (self.level - 1)))
+        return FALL_INTERVAL * 0.8 ** (self.level - 1)
 
     def can_move(self, dx, dy, shape=None):
         if shape is None:

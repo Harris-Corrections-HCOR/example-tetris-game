@@ -107,8 +107,10 @@ class GameTests(unittest.TestCase):
         self.game.y = ROWS - 2
         self.game.drop()
         self.assertEqual(self.game.score, 300)
-        self.game.level = 100
-        self.assertEqual(self.game.fall_interval, 50)
+        self.game.level = 12
+        interval = self.game.fall_interval
+        self.game.level = 13
+        self.assertLess(self.game.fall_interval, interval)
 
     def test_next_piece_becomes_current_on_spawn(self):
         with patch("tetris.random.choice", side_effect=[TETROMINOES["I"],
