@@ -16,8 +16,9 @@ and falls one row every half second.
 
 - **Left / Right Arrow:** move horizontally.
 - **Down Arrow:** soft drop (hold to repeat).
+- **Up Arrow:** rotate clockwise (with basic wall kicks).
 - **Close window:** quit.
 
-Pieces lock when they reach the floor or another piece. When the spawn area
-is blocked, the game stops and the window title shows “Game over”.
-Rotation, line clearing, and scoring are intentionally not implemented yet.
+Pieces lock when they reach the floor or another piece. Completed rows are
+cleared, and rows above them move down. When the spawn area is blocked, the
+game stops and displays “Game Over”. Scoring is not implemented.
