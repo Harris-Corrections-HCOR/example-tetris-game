@@ -19,7 +19,8 @@ Edit the files as needed (e.g. `tetris.py`, `README.md`).
 ## 3. Stage, commit, and push
 
 ```sh
-git add .
+git add -- tetris.py  # Replace tetris.py with the paths you intend to commit.
+git diff --cached
 git commit -m "Describe your change"
 git push -u origin my-feature-branch
 ```
