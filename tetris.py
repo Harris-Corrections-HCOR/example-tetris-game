@@ -1,4 +1,4 @@
-"""Minimal falling-block game: movement and locking, without rotation or scoring."""
+"""Minimal falling-block game with rotation, locking, and line clearing."""
 
 import random
 
@@ -35,8 +35,10 @@ class Game:
         self.y = 0
         self.game_over = not self.can_move(0, 0)
 
-    def can_move(self, dx, dy):
-        for row, cells in enumerate(self.shape):
+    def can_move(self, dx, dy, shape=None):
+        if shape is None:
+            shape = self.shape
+        for row, cells in enumerate(shape):
             for col, occupied in enumerate(cells):
                 if occupied:
                     x = self.x + col + dx
@@ -54,6 +56,16 @@ class Game:
             return True
         return False
 
+    def rotate(self):
+        if self.game_over:
+            return
+        rotated = [list(row) for row in zip(*self.shape[::-1])]
+        for dx in (0, -1, 1, -2, 2, -3, 3):
+            if self.can_move(dx, 0, rotated):
+                self.shape = rotated
+                self.x += dx
+                return
+
     def drop(self):
         if self.game_over or self.move(0, 1):
             return
@@ -61,6 +73,8 @@ class Game:
             for col, occupied in enumerate(cells):
                 if occupied:
                     self.grid[self.y + row][self.x + col] = self.color
+        remaining = [row for row in self.grid if any(cell is None for cell in row)]
+        self.grid = [[None for _ in range(COLS)] for _ in range(ROWS - len(remaining))] + remaining
         self.spawn()
 
     def draw(self, screen):
@@ -87,6 +101,9 @@ class Game:
         for y in range(ROWS + 1):
             pygame.draw.line(screen, GRID_COLOR, (0, y * CELL_SIZE),
                              (COLS * CELL_SIZE, y * CELL_SIZE))
+        if self.game_over:
+            text = pygame.font.Font(None, 48).render("Game Over", True, (255, 255, 255))
+            screen.blit(text, text.get_rect(center=screen.get_rect().center))
 
 
 def main():
@@ -111,6 +128,8 @@ def main():
                     elif event.key == pygame.K_DOWN:
                         game.drop()
                         last_fall = pygame.time.get_ticks()
+                    elif event.key == pygame.K_UP:
+                        game.rotate()
             if not running:
                 break
             now = pygame.time.get_ticks()
